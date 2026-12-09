@@ -1,3 +1,6 @@
+import readline from 'node:readline/promises';
+import { stdin as input, stdout as output } from 'node:process';
+
 export const MENSAJES = Object.freeze({
   MENOR: 'Menor de edad',
   ACTIVO: 'Trabajando o estudiando',
@@ -47,4 +50,19 @@ export function parseEdad(valor) {
   }
 
   return numero;
+}
+
+export async function obtenerEdad(pregunta = 'Introduce tu edad: ') {
+  const rl = readline.createInterface({ input, output });
+
+  try {
+    const entrada = await rl.question(pregunta);
+    const edad = parseEdad(entrada);
+    const resultado = clasificarEdad(edad);
+    console.log(resultado);
+  } catch (error) {
+    console.error(error.message);
+  } finally {
+    rl.close();
+  }
 }
